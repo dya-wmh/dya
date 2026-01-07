@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>段奕昂 - 个人简历</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #06b6d4;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.2s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #3b82f6;
+                --primary-light: #60a5fa;
+                --secondary: #22d3ee;
+                --dark: #f1f5f9;
+                --light: #0f172a;
+                --gray: #cbd5e1;
+                --gray-light: #1e293b;
+                --white: #1e293b;
+                --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            transition: var(--transition);
+            padding-top: 70px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            header {
+                background: rgba(30, 41, 59, 0.95);
+            }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            background: var(--white);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* 亮点成果区 */
+        .highlights {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .highlight-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .highlight-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .highlight-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Tabs 标签页 */
+        .tabs-section {
+            padding: 3rem 0;
+        }
+
+        .tabs {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+        }
+
+        .tab-header {
+            display: flex;
+            background: var(--gray-light);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: var(--white);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .tab-content {
+            padding: 2rem;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 项目卡片 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            padding: 0.25rem 0.75rem;
+            background: var(--gray-light);
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        /* 技能矩阵 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: var(--gray-light);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .timeline-item {
+            margin: 2rem 0;
+            position: relative;
+            width: 50%;
+            padding: 1.5rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light);
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--gray-light);
+            padding: 3rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px;
+            }
+            
+            .tab-header {
+                flex-direction: column;
+            }
+            
+            .highlight-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            header, footer, .btn {
+                display: none !important;
+            }
+            
+            body {
+                padding-top: 0;
+                background: white !important;
+                color: black !important;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            
+            .hero, .highlight-card, .tabs, .project-card, .timeline-content {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            
+            .tab-content {
+                display: block !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">👨‍💻 段奕昂</a>
+            <div class="nav-links">
+                <a href="#about">个人简介</a>
+                <a href="#experience">经历</a>
+                <a href="#projects">项目</a>
+                <a href="#skills">技能</a>
+                <a href="#education">教育</a>
+            </div>
+            <div class="nav-controls">
+                <button class="btn btn-icon" id="themeToggle" aria-label="切换主题">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <button class="btn btn-primary" id="printBtn">
+                    <span>🖨️</span> 打印简历
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero 摘要区 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>段奕昂</h1>
+                <p class="hero-subtitle">材料成型及控制工程专业 · 阿里认证高级AI训练师 · 校园IP创作者</p>
+                <div class="hero-badges">
+                    <span class="badge badge-primary">AI应用专家</span>
+                    <span class="badge">内容创作</span>
+                    <span class="badge">项目管理</span>
+                    <span class="badge">工程软件</span>
+                </div>
+                <div class="contact-buttons">
+                    <button class="btn btn-outline" id="copyEmail">
+                        <span>📧</span> 复制邮箱
+                    </button>
+                    <button class="btn btn-outline" onclick="window.open('#', '_blank')">
+                        <span>💼</span> LinkedIn
+                    </button>
+                    <button class="btn btn-outline" onclick="window.open('#', '_blank')">
+                        <span>🐙</span> GitHub
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 亮点成果区 -->
+    <section class="highlights" id="about">
+        <div class="container">
+            <h2 class="section-title">亮点成果</h2>
+            <div class="highlight-cards">
+                <div class="highlight-card">
+                    <div class="highlight-number">20万+</div>
+                    <h3>视频最高播放量</h3>
+                    <p>个人校园IP单条视频最高播放量20万+，点赞1.2万+，互动率8%</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-number">60%↑</div>
+                    <h3>内容生产效率</h3>
+                    <p>通过AI工具优化创作流程，视频前期准备时间从6小时缩短至2.5小时</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-number">70%↑</div>
+                    <h3>AI素材采纳率</h3>
+                    <p>AI辅助生成的图文素材采纳率超过70%，显著提升内容质量</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-number">50万+</div>
+                    <h3>账号总曝光</h3>
+                    <p>个人抖音账号总曝光量超过50万，成功打造校园个人IP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经历 Tabs -->
+    <section class="tabs-section" id="experience">
+        <div class="container">
+            <h2 class="section-title">个人经历</h2>
+            <div class="tabs">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="work">工作/实习</button>
+                    <button class="tab-btn" data-tab="campus">校园经历</button>
+                    <button class="tab-btn" data-tab="leadership">领导力</button>
+                </div>
+                <div class="tab-content active" id="work-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>【待补】</h3>
+                                <p class="text-muted">【待补时间】</p>
+                                <p>建议后续补充与AI应用、新媒体运营、市场策划或工程相关的实习经历</p>
+                                <ul>
+                                    <li>【待补充职责要点】</li>
+                                    <li>【待补充职责要点】</li>
+                                    <li>【待补充职责要点】</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="campus-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>大学名称 | 材料成型及控制工程 专业本科</h3>
+                                <p class="text-muted">2023.09 – 至今（预计2027.06毕业）</p>
+                                <p>【待补城市】</p>
+                                <ul>
+                                    <li>主修课程：工程制图、工程力学、机械设计基础、材料科学基础、数字化制造技术导论等</li>
+                                    <li>GPA/排名：【待补】</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="leadership-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <h3>班级团支部书记</h3>
+                                <p class="text-muted">2023.09 – 至今</p>
+                                <ul>
+                                    <li>统筹支部思想建设与活动组织，协调团务与班级事务</li>
+                                    <li>组织策划主题团日活动，提升班级凝聚力</li>
+                                    <li>作为师生沟通桥梁，及时传达信息并反馈同学意见</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目 Tabs -->
+    <section class="tabs-section" id="projects">
+        <div class="container">
+            <h2 class="section-title">项目经历</h2>
+            <div class="tabs">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="project1">校园IP运营</button>
+                    <button class="tab-btn" data-tab="project2">AI效率工具</button>
+                </div>
+                <div class="tab-content active" id="project1-content">
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>个人校园IP打造与短视频运营</h3>
+                                <p class="text-light">独立运营者 | 2023.10 – 至今</p>
+                            </div>
+                            <div class="project-body">
+                                <h4>项目情境</h4>
+                                <p>基于抖音平台，自主创建并运营以校园生活、专业趣闻、成长干货为主题的个人IP账号，旨在建立个人品牌影响力，探索新媒体运营路径。</p>
+                                
+                                <h4>核心行动</h4>
+                                <ul>
+                                    <li>独立负责账号全周期运营，包括市场定位、内容选题策划、脚本撰写、出镜拍摄与后期剪辑</li>
+                                    <li>深入分析平台热点与用户画像，动态调整内容风格与发布策略</li>
+                                    <li>建立数据反馈机制，持续优化内容表现</li>
+                                </ul>
+                                
+                                <h4>关键成果</h4>
+                                <ul>
+                                    <li>成功打造出具有鲜明个人特色的校园IP，产出爆款内容</li>
+                                    <li>最高单条视频播放量达 <strong>20万+</strong>，点赞超 <strong>1.2万</strong>，互动率8%</li>
+                                    <li>另一条视频播放量 <strong>5万+</strong>，有效带动账号初期粉丝增长超 <strong>2000人</strong></li>
+                                    <li>账号总曝光量超过 <strong>50万</strong></li>
+                                </ul>
+                                
+                                <div class="project-tech">
+                                    <span class="tech-tag">抖音运营</span>
+                                    <span class="tech-tag">内容策划</span>
+                                    <span class="tech-tag">视频制作</span>
+                                    <span class="tech-tag">数据分析</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="project2-content">
+                    <div class="project-grid">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>AI赋能校园内容创作效率提升项目</h3>
+                                <p class="text-light">项目主导者 | 2024.01 – 至今</p>
+                            </div>
+                            <div class="project-body">
+                                <h4>项目情境</h4>
+                                <p>为解决个人内容创作中脚本构思耗时、图文素材生成效率低下的痛点，系统化引入并调校AI工具辅助创作流程。</p>
+                                
+                                <h4>核心行动</h4>
+                                <ul>
+                                    <li>利用高级AI训练师技能，为文案生成、标题优化、分镜构思等环节定制专属提示词模板与工作流</li>
+                                    <li>使用AI绘图工具快速生成视频封面及配图素材</li>
+                                    <li>建立AI辅助创作的标准流程与质量控制机制</li>
+                                </ul>
+                                
+                                <h4>关键成果</h4>
+                                <ul>
+                                    <li>将单条视频的平均前期准备时间从 <strong>6小时缩短至2.5小时</strong>，内容生产效率提升 <strong>约60%</strong></li>
+                                    <li>AI辅助生成的图文素材采纳率超过 <strong>70%</strong></li>
+                                    <li>显著提升了内容产出的稳定性与视觉质量</li>
+                                    <li>形成可复用的AI创作工作方法论</li>
+                                </ul>
+                                
+                                <div class="project-tech">
+                                    <span class="tech-tag">AI训练</span>
+                                    <span class="tech-tag">提示工程</span>
+                                    <span class="tech-tag">工作流优化</span>
+                                    <span class="tech-tag">效率工具</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能矩阵 -->
+    <section class="tabs-section" id="skills">
+        <div class="container">
+            <h2 class="section-title">专业技能</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>AI应用与训练</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>AI工具精通</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>提示工程</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <p>获得阿里云认证高级人工智能训练师资质，精通主流AI工具的提示工程、微调与场景化应用</p>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>内容创作与运营</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>短视频运营</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>IP孵化</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <p>擅长短视频内容策划、脚本撰写与后期制作，具备个人IP从0到1的孵化与运营实操经验</p>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>工程软件能力</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>AutoCAD</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>SolidWorks</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <p>熟练掌握工程制图软件，具备基础的数字化设计与建模能力</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育与证书 -->
+    <section class="tabs-section" id="education">
+        <div class="container">
+            <h2 class="section-title">教育与证书</h2>
+            <div class="highlight-cards">
+                <div class="highlight-card">
+                    <h3>教育背景</h3>
+                    <p><strong>大学名称</strong> | 材料成型及控制工程 专业本科</p>
+                    <p>2023.09 – 至今（预计2027.06毕业） | 【待补城市】</p>
+                    <p>主修课程：工程制图、工程力学、机械设计基础、材料科学基础、数字化制造技术导论等</p>
+                    <p>担任班级团支部书记，负责统筹支部思想建设与活动组织</p>
+                    <p class="text-muted">GPA/排名：【待补】</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <h3>获奖与证书</h3>
+                    <ul>
+                        <li><strong>阿里云认证高级人工智能训练师（ACA）</strong> | 2024年</li>
+                        <li>校级"优秀共青团干部"/"优秀学生干部"等荣誉：【待补】</li>
+                        <li>其他相关竞赛奖项：【待补】</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2024 段奕昂 - 个人简历</p>
+            <p class="text-muted">最后更新: 2024年5月</p>
+            <p>本简历页面已适配打印，点击顶部"打印简历"按钮可生成PDF版本</p>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="btn btn-primary" style="position:fixed;bottom:20px;right:20px;z-index:1000;display:none;">
+        ↑
+    </button>
+
+    <script>
+        // 简历数据
+        const resume = {
+            name: "段奕昂",
+            title: "材料成型及控制工程专业 · 阿里认证高级AI训练师 · 校园IP创作者",
+            contact: {
+                email: "duanyiang@example.com",
+                phone: "+86 138 0000 0000",
+                linkedin: "#",
+                github: "#"
+            },
+            highlights: [
+                { number: "20万+", title: "视频最高播放量", desc: "个人校园IP单条视频最高播放量" },
+                { number: "60%↑", title: "内容生产效率", desc: "AI工具优化创作流程" },
+                { number: "70%↑", title: "AI素材采纳率", desc: "AI辅助生成素材采纳率" },
+                { number: "50万+", title: "账号总曝光", desc: "个人抖音账号总曝光量" }
+            ],
+            skills: [
+                { category: "AI应用与训练", items: [
+                    { name: "AI工具精通", level: 95 },
+                    { name: "提示工程", level: 90 }
+                ]},
+                { category: "内容创作与运营", items: [
+                    { name: "短视频运营", level: 88 },
+                    { name: "IP孵化", level: 85 }
+                ]},
+                { category: "工程软件能力", items: [
+                    { name: "AutoCAD", level: 80 },
+                    { name: "SolidWorks", level: 75 }
+                ]}
+            ]
+        };
+
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 主题切换
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            themeToggle.addEventListener('click', function() {
+                const html = document.documentElement;
+                const isDark = html.getAttribute('data-theme') === 'dark';
+                
+                if (isDark) {
+                    html.removeAttribute('data-theme');
+                    themeIcon.textContent = '🌙';
+                } else {
+                    html.setAttribute('data-theme', 'dark');
+                    themeIcon.textContent = '☀️';
+                }
+            });
+
+            // 打印功能
+            document.getElementById('printBtn').addEventListener('click', function() {
+                window.print();
+            });
+
+            // 复制邮箱（防爬虫）
+            document.getElementById('copyEmail').addEventListener('click', function() {
+                const email = resume.contact.email;
+                const tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                
+                // 显示提示
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span>✅</span> 邮箱已复制';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+
+            // Tab切换功能
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 更新按钮状态
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新内容显示
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-content`).classList.add('active');
+                });
+            });
+
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.style.display = 'flex';
+                } else {
+                    backToTopBtn.style.display = 'none';
+                }
+            });
+
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 导航链接平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 初始化技能条动画
+            const observerOptions = {
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 触发技能条动画
+                        entry.target.querySelectorAll('.skill-level').forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.skill-category').forEach(section => {
+                observer.observe(section);
+            });
+
+            // 检查系统主题偏好
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+            }
+        });
+
+        // 键盘快捷键支持
+        document.addEventListener('keydown', function(e) {
+            // Tab切换快捷键
+            if (e.altKey && e.key >= '1' && e.key <= '3') {
+                const tabIndex = parseInt(e.key) - 1;
+                const tabBtns = document.querySelectorAll('.tab-btn');
+                if (tabBtns[tabIndex]) {
+                    tabBtns[tabIndex].click();
+                }
+            }
+            
+            // 打印快捷键
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
